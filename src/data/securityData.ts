@@ -46,7 +46,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, RolePermissions> = {
 export const INITIAL_API_SECRETS: ApiSecretItem[] = [
   {
     id: 'sec-gemini-prod',
-    name: 'Google Gemini 2.5/3.5 Enterprise Key',
+    name: 'Example Gemini key entry (fictional)',
     provider: 'Google AI Studio / Vertex AI',
     maskedKey: 'AIzaSy************************x8M2Q',
     envVar: 'GEMINI_API_KEY',
@@ -68,7 +68,7 @@ export const INITIAL_API_SECRETS: ApiSecretItem[] = [
   },
   {
     id: 'sec-openai-prod',
-    name: 'OpenAI Enterprise Zero-Retention Key',
+    name: 'Example OpenAI key entry (fictional)',
     provider: 'OpenAI API',
     maskedKey: 'sk-proj-************************vW91',
     envVar: 'OPENAI_API_KEY',

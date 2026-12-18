@@ -1,7 +1,7 @@
 export type ModelTier = 'fast' | 'frontier';
 
 export type PricingProvenance = 
-  | 'Verified Pricing'
+  | 'Assumed pricing'
   | 'Provider Spec'
   | 'Independent Benchmark'
   | 'User Eval'

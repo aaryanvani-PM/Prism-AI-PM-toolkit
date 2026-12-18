@@ -245,7 +245,7 @@ function createDefaultProject(id: string, name: string): ProjectState {
     ],
     decisionLog: [
       { ts: '2026-10-17 10:15', text: 'Selected Deterministic State-Machine + Tool Calling over unconstrained ReAct loop to cap retry latency.' },
-      { ts: '2026-10-17 11:30', text: 'Enforced $75 hard RBAC policy cap alongside 85% confidence gate for autonomous refunds.' },
+      { ts: '2026-10-17 11:30', text: 'Scenario: $75 policy cap alongside 85% confidence gate for autonomous refunds.' },
       { ts: '2026-10-17 14:00', text: 'Chose GPT-4o-mini with 50% prefix cache hit rate ($0.0049/successful task) over premature GPU self-hosting.' }
     ]
   };
@@ -272,7 +272,6 @@ export default function App() {
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [isGeminiModalOpen, setIsGeminiModalOpen] = useState(false);
   const [isRoleModalOpen, setIsRoleModalOpen] = useState(false);
-  const [customApiKeyInput, setCustomApiKeyInput] = useState('');
   const [isEvaluating, setIsEvaluating] = useState(false);
 
   const handleNextTourStep = () => {
@@ -371,7 +370,7 @@ export default function App() {
         id: 'det_workflow_rag',
         name: 'Deterministic State Workflow + Hybrid RAG + Validated Tools',
         score: 75 + (f.q5 === 'fixed_steps' ? 15 : -5) + (f.q6 === 'irreversible' ? 10 : 0) + (f.q3 === 'tools' ? 8 : 0) + (f.q1 === 'dynamic' ? 8 : 0),
-        why: 'Best when multi-step tool actions follow known business rules and consequential actions require hard RBAC gates rather than open-ended agent loops.',
+        why: 'Best when multi-step tool actions follow known business rules and consequential actions require hard policy gates rather than open-ended agent loops.',
         failureMode: 'Rigid transitions if user intent spans unmodeled multi-hop branches.'
       },
       {
@@ -442,7 +441,7 @@ export default function App() {
 - **Net Monthly Business ROI**: $${Math.round(econResults.netMonthlySavings).toLocaleString()}/mo
 
 ## 5. Deterministic Safety, Permissions & HITL Protocol
-- **Authorization Gate**: Enforces a deterministic RBAC policy cap of $${activeProject.agent.maxCap}.00 USD and ${activeProject.agent.minConf}% confidence before invoking write tools.
+- **Authorization Gate**: Scenario assumes a policy cap of $${activeProject.agent.maxCap}.00 USD and ${activeProject.agent.minConf}% confidence before invoking write tools.
 
 ## 6. Offline Evaluation & Online A/B Release Gate
 - **Golden Pass Rate**: ${goldenPassRate.toFixed(1)}% across ${activeProject.goldenCases.length} cases.
@@ -526,8 +525,8 @@ ${activeProject.assumptions}`;
       case 'agentic': return 'Agentic Workflow & Deterministic HITL';
       case 'architect': return 'Architecture & PRD Builder';
       case 'experiments': return 'A/B Experiment Lab';
-      case 'copilot': return 'AI PM Copilot';
-      case 'security': return 'Enterprise Security & RBAC';
+      case 'copilot': return 'Guided templates (no LLM)';
+      case 'security': return 'Governance scenarios (simulated)';
       case 'portfolio': return 'Portfolio Case Study';
       case 'tests': return 'Verification Math Tests';
       default: return 'Overview';
@@ -558,48 +557,24 @@ ${activeProject.assumptions}`;
         }}
       />
 
-      {/* Gemini API Key Modal */}
+      {/* Prototype notice: no API key is accepted or needed. The previous
+          session-key input did not activate any model call, so it was removed
+          rather than soliciting a real credential for a non-functional UI. */}
       {isGeminiModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="surface-card rounded-xl max-w-md w-full p-5 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#242830] pb-2.5">
-              <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-emerald-400" />
-                <span>Configure Gemini API Key / Env</span>
-              </h3>
-              <button onClick={() => setIsGeminiModalOpen(false)} className="text-[#7d8590] hover:text-white">
-                <X className="w-4 h-4" />
-              </button>
+              <h3 className="text-sm font-semibold text-white">Prototype — no API key needed</h3>
+              <button onClick={() => setIsGeminiModalOpen(false)} aria-label="Close">✕</button>
             </div>
             <p className="text-xs text-[#8c949f] leading-relaxed">
-              In Google AI Studio, Prism automatically accesses the runtime environment key. You can also paste a session key (stored in volatile JavaScript memory only, never written to disk or localStorage):
+              Prism runs entirely in your browser. Calculations are implemented locally;
+              benchmarks, eval outcomes, and governance screens are simulated assumptions,
+              not measurements. No model is connected and no API key is accepted — please
+              do not paste real credentials into this prototype.
             </p>
-            <input
-              type="password"
-              placeholder="AIzaSy..."
-              value={customApiKeyInput}
-              onChange={(e) => setCustomApiKeyInput(e.target.value)}
-              className="w-full bg-[#0b0c0e] border border-[#242830] rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-[#484f58]"
-            />
-            <div className="flex justify-end gap-2 pt-2">
-              <button
-                onClick={() => setIsGeminiModalOpen(false)}
-                className="px-3 py-1.5 rounded-md bg-[#16181d] hover:bg-[#1f2328] text-xs text-[#8c949f]"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={() => {
-                  if (customApiKeyInput.trim()) {
-                    (window as unknown as { __PRISM_SESSION_GEMINI_KEY__?: string }).__PRISM_SESSION_GEMINI_KEY__ = customApiKeyInput.trim();
-                    showToast('Gemini session key set');
-                  }
-                  setIsGeminiModalOpen(false);
-                }}
-                className="px-3 py-1.5 rounded-md bg-white hover:bg-[#f0f3f6] text-xs font-semibold text-[#0b0c0e]"
-              >
-                Save Key
-              </button>
+            <div className="flex justify-end">
+              <button onClick={() => setIsGeminiModalOpen(false)} className="px-3 py-1.5 rounded-md bg-white text-xs font-semibold text-[#0b0c0e]">Got it</button>
             </div>
           </div>
         </div>
@@ -612,7 +587,7 @@ ${activeProject.assumptions}`;
             <div className="flex items-center justify-between border-b border-[#242830] pb-2.5">
               <h3 className="text-sm font-semibold text-white flex items-center gap-2">
                 <Shield className="w-4 h-4 text-[#8c949f]" />
-                <span>Switch Enterprise Identity Role</span>
+                <span>Switch simulated role (UI only — no real access control)</span>
               </h3>
               <button onClick={() => setIsRoleModalOpen(false)} className="text-[#7d8590] hover:text-white">
                 <X className="w-4 h-4" />
@@ -692,7 +667,7 @@ ${activeProject.assumptions}`;
         }}
         currentRole={currentRole}
         onOpenRoleModal={() => setIsRoleModalOpen(true)}
-        geminiConnected={Boolean((window as unknown as { __PRISM_SESSION_GEMINI_KEY__?: string }).__PRISM_SESSION_GEMINI_KEY__)}
+        geminiConnected={false}
         onOpenGeminiConfig={() => setIsGeminiModalOpen(true)}
         onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
         onStartTour={handleStartTour}
@@ -717,7 +692,7 @@ ${activeProject.assumptions}`;
               updateActiveProject(p => ({
                 ...p,
                 econ: { ...p.econ, modelId: 'claude-sonnet-5-5', dailyQueries: 15000, inputTokens: 1800, ragChunks: 8, outputTokens: 650 },
-                arch: { ...p.arch, featureName: 'Enterprise GST & Regulatory Compliance Copilot' }
+                arch: { ...p.arch, featureName: 'GST & regulatory assistant scenario' }
               }));
             } else if (presetKey === 'scale') {
               updateActiveProject(p => ({
@@ -870,7 +845,7 @@ ${activeProject.assumptions}`;
               goldenPassRate={goldenPassRate}
               expVerdict={activeProject.experiment.obsGuardrailStatus === 'pass' ? 'SHIP' : 'ITERATE'}
               onCopyOutput={(txt) => copyToClipboard(txt, 'Copilot Deliverable')}
-              geminiConnected={Boolean((window as unknown as { __PRISM_SESSION_GEMINI_KEY__?: string }).__PRISM_SESSION_GEMINI_KEY__)}
+              geminiConnected={false}
               onOpenGeminiConfig={() => setIsGeminiModalOpen(true)}
             />
           )}

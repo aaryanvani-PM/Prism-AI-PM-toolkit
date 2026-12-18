@@ -57,8 +57,8 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'agentic', label: '5. Agentic & HITL' },
     { id: 'architect', label: '6. Architecture & PRD' },
     { id: 'experiments', label: '7. Experiment Lab' },
-    { id: 'copilot', label: '8. AI PM Copilot' },
-    { id: 'security', label: '9. Enterprise Security', badge: 'SOC2' },
+    { id: 'copilot', label: '8. Guided Templates (no LLM)' },
+    { id: 'security', label: '9. Governance (simulated)', badge: 'Simulated' },
     { id: 'portfolio', label: '10. Portfolio & Case Study' },
     { id: 'tests', label: '11. Verification Tests' }
   ];
@@ -77,7 +77,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <span>Prism AI PM Studio</span>
               </h1>
               <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                v4.5 Enterprise
+                Prototype — simulated data
               </span>
               <button
                 onClick={onOpenGeminiConfig}
@@ -86,10 +86,10 @@ export const Header: React.FC<HeaderProps> = ({
                     ? 'badge-verified'
                     : 'bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border-cyan-500/40'
                 }`}
-                title="Configure Google Gemini API key or environment connection"
+                title="About this prototype: no API key is needed or accepted"
               >
                 <Sparkles className="w-3 h-3" />
-                <span>{geminiConnected ? 'Gemini 2.5 Flash: Active' : 'Gemini API: Env/Key ⚙'}</span>
+                <span>{geminiConnected ? 'Prototype — no API key needed' : 'Prototype — no API key needed'}</span>
               </button>
               <button
                 onClick={onOpenRoleModal}
@@ -155,7 +155,7 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <option value="" disabled>Load Demo Preset...</option>
             <option value="support">E-Commerce Dispute Agent (50k/d)</option>
-            <option value="rag">Enterprise GST/Legal Copilot (15k/d)</option>
+            <option value="rag">GST/Legal assistant scenario (assumed 15k/d)</option>
             <option value="scale">Consumer Search Assistant (450k/d)</option>
           </select>
 
@@ -191,7 +191,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           <div className="flex items-center gap-1.5">
             <span className="text-slate-400">Provenance:</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono badge-verified">Verified Pricing</span>
+            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono badge-verified">Assumed pricing</span>
             <span className="px-1.5 py-0.5 rounded text-[10px] font-mono badge-provider">Provider Spec</span>
             <span className="px-1.5 py-0.5 rounded text-[10px] font-mono badge-user">User Input</span>
             <span className="px-1.5 py-0.5 rounded text-[10px] font-mono badge-simulated">Simulated Model</span>

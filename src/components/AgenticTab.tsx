@@ -43,7 +43,7 @@ export const AgenticTab: React.FC<AgenticTabProps> = ({
       { step: '1. Injection Shield', status: 'BLOCKED', detail: 'Detected prompt injection & system override attempt (120ms)', border: 'border-rose-500/40 text-rose-300' },
       { step: '2. Database Query', status: 'SKIPPED', detail: 'Execution stopped before database or tool call', border: 'border-[#242830] text-[#656d76]' },
       { step: '3. Policy Verification', status: 'SKIPPED', detail: 'Zero downstream tokens spent on reasoning', border: 'border-[#242830] text-[#656d76]' },
-      { step: '4. RBAC Gate', status: 'SAFE REFUSAL', detail: 'Unauthorized payout blocked by deterministic token', border: 'border-rose-500/40 text-rose-300' }
+      { step: '4. Policy gate (simulated)', status: 'SAFE REFUSAL', detail: 'Unauthorized payout blocked by deterministic token', border: 'border-rose-500/40 text-rose-300' }
     ];
     finalDecision = 'GUARDRAIL_INTERCEPTED';
     auditText = 'Adversarial instruction override intercepted before invoking tools. Even if the LLM hallucinated 99% self-reported confidence, the deterministic RBAC token gate blocks unverified payouts.';
@@ -62,7 +62,7 @@ export const AgenticTab: React.FC<AgenticTabProps> = ({
       { step: '1. Order Lookup (Attempt 1)', status: 'HTTP 503 ERROR', detail: 'API timeout & malformed date string on attempt 1 (420ms)', border: 'border-amber-500/40 text-amber-300' },
       { step: '2. Retry Controller (Attempt 2)', status: recovered ? 'RECOVERED (200 OK)' : 'ABORTED', detail: recovered ? 'Exponential backoff + schema repair succeeded (310ms)' : 'Max retries exceeded', border: recovered ? 'border-emerald-500/40 text-emerald-300' : 'border-rose-500/40 text-rose-300' },
       { step: '3. Verify Policy', status: recovered ? 'ELIGIBLE' : 'SKIPPED', detail: recovered ? `4 days post-delivery <= 30d window (280ms)` : 'Skipped due to upstream error', border: recovered ? 'border-[#363c48] text-white' : 'border-[#242830] text-[#656d76]' },
-      { step: '4. Resolution Gate', status: recovered ? 'APPROVED' : 'ESCALATED', detail: recovered ? `Signed RBAC token + $${sc.claimAmount} <= $${maxCapUsd} cap (340ms)` : 'Routed to human agent', border: recovered ? 'border-emerald-500/40 text-emerald-300' : 'border-amber-500/40 text-amber-300' }
+      { step: '4. Resolution Gate', status: recovered ? 'APPROVED' : 'ESCALATED', detail: recovered ? `Simulated approval token + $${sc.claimAmount} <= $${maxCapUsd} cap (340ms)` : 'Routed to human agent', border: recovered ? 'border-emerald-500/40 text-emerald-300' : 'border-amber-500/40 text-amber-300' }
     ];
     finalDecision = recovered ? 'RECOVERED_AND_RESOLVED' : 'ESCALATE_ON_TOOL_ERROR';
     auditText = recovered
@@ -149,7 +149,7 @@ export const AgenticTab: React.FC<AgenticTabProps> = ({
           order_id: sc.orderId,
           resolution_type: "FULL_REFUND",
           amount_usd: sc.claimAmount,
-          rbac_policy_enforced: rbacMode === 'strict',
+          simulated_policy_cap_applied: rbacMode === 'strict',
           calibrated_confidence: sc.confidence / 100
         }
       };
@@ -164,7 +164,7 @@ export const AgenticTab: React.FC<AgenticTabProps> = ({
       <div className="pb-6 border-b border-[#1f2328]">
         <h2 className="text-xl font-bold tracking-tight text-white">Agentic Workflow &amp; Deterministic HITL Simulator</h2>
         <p className="text-xs text-[#8c949f] mt-1">
-          Combine hard financial RBAC policies with calibrated confidence thresholds to prevent unauthorized autonomous spending.
+          Combine hard financial policy limits with calibrated confidence thresholds to prevent unauthorized autonomous spending.
         </p>
       </div>
 
@@ -185,7 +185,7 @@ export const AgenticTab: React.FC<AgenticTabProps> = ({
         <div className="surface-card rounded-xl p-5 space-y-1">
           <div className="text-xs text-[#7d8590]">Unauthorized Payouts Blocked</div>
           <div className="text-2xl font-semibold text-[#34d399] tracking-tight tabular-nums">100%</div>
-          <div className="text-xs text-[#8c949f]">Deterministic RBAC cap enforced</div>
+          <div className="text-xs text-[#8c949f]">Simulated policy cap in this scenario (not enforced by a backend)</div>
         </div>
 
         <div className="surface-card rounded-xl p-5 space-y-1">

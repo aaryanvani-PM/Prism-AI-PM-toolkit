@@ -42,12 +42,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     { id: 'agentic', title: 'Open Agentic Workflow & Deterministic HITL Gate', category: 'Navigation', icon: ShieldAlert },
     { id: 'architect', title: 'Open 13-Factor Architecture & Live PRD Builder', category: 'Navigation', icon: FileCheck },
     { id: 'experiments', title: 'Open A/B Experiment Lab & Sample Size Engine', category: 'Navigation', icon: GitBranch },
-    { id: 'copilot', title: 'Open Guided AI PM Copilot & Contradiction Audit', category: 'Navigation', icon: Bot },
-    { id: 'security', title: 'Open Enterprise Security Center & Audit Vault', category: 'Navigation', icon: Shield },
+    { id: 'copilot', title: 'Open Guided Guided templates (no LLM) & Contradiction Audit', category: 'Navigation', icon: Bot },
+    { id: 'security', title: 'Open Governance scenario explorer (simulated)', category: 'Navigation', icon: Shield },
     { id: 'action:start_tour', title: 'Action: Start Interactive Product Tour', category: 'Action', icon: BookOpen },
     { id: 'action:run_evals', title: 'Action: Run Batch Golden Evaluation Suite', category: 'Action', icon: BookOpen },
     { id: 'action:export_prd', title: 'Action: Copy Auto-Generated PRD Markdown', category: 'Action', icon: FileCheck },
-    { id: 'action:export_soc2', title: 'Action: Export SOC2 Compliance Report', category: 'Action', icon: Shield }
+    { id: 'action:export_soc2', title: 'Action: Export governance scenario summary (simulated)', category: 'Action', icon: Shield }
   ];
 
   const filtered = items.filter(i => 

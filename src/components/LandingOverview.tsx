@@ -119,12 +119,12 @@ export const LandingOverview: React.FC<LandingOverviewProps> = ({
     },
     {
       id: 'security',
-      title: 'Enterprise Security, RBAC & Audit Trails',
+      title: 'Governance scenarios — simulated, not implemented',
       icon: Shield,
       category: 'Safety',
       accentColor: '#38bdf8',
-      summary: 'Hardware enclave simulation, real-time DLP PII scanner, and cryptographic audit logging.',
-      problemItSolves: 'Enterprise buyers require strict SOC2, HIPAA, and role-based access guarantees before deploying LLMs.',
+      summary: 'Illustrative scenario screens for access roles, redaction, and audit logs. None of these run as a backend service in this prototype.',
+      problemItSolves: 'Explores what governance questions a buyer might ask. This prototype provides no compliance certification and enforces nothing server-side.',
       howItHelps: [
         'Multi-role access switching (Chief AI Officer, Staff AI PM, Risk Engineer, Security Auditor).',
         'Simulates AES-256 encrypted API secret vaults with key rotation tracking.',
@@ -140,7 +140,7 @@ export const LandingOverview: React.FC<LandingOverviewProps> = ({
         <div className="max-w-3xl space-y-3 relative z-10">
           <div className="flex items-center gap-2 text-xs font-mono text-[#7d8590]">
             <span className="w-2 h-2 rounded-full bg-[#34d399]" />
-            <span>Enterprise Decision Operating System for AI Product Teams</span>
+            <span>Prototype decision studio for AI product teams — figures are assumptions, not measurements</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">

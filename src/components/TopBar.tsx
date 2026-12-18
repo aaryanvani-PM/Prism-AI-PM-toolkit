@@ -50,7 +50,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         >
           <option value="" disabled>Load Preset...</option>
           <option value="support">Dispute Agent (50k/d)</option>
-          <option value="rag">Legal Copilot (15k/d)</option>
+          <option value="rag">Legal assistant scenario (assumed 15k/d)</option>
           <option value="scale">Search Assistant (450k/d)</option>
         </select>
 

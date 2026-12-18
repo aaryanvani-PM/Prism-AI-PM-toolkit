@@ -69,8 +69,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
       title: 'EXPERIMENTATION & SAFETY',
       items: [
         { id: 'experiments', label: 'A/B Experiment Lab', icon: GitBranch },
-        { id: 'copilot', label: 'AI PM Copilot', icon: Bot },
-        { id: 'security', label: 'Enterprise Security & RBAC', icon: Shield },
+        { id: 'copilot', label: 'Guided templates (no LLM)', icon: Bot },
+        { id: 'security', label: 'Governance scenarios (simulated)', icon: Shield },
         { id: 'portfolio', label: 'Portfolio Case Study', icon: FolderKanban },
         { id: 'tests', label: 'Verification Math Tests', icon: CheckCircle }
       ]
@@ -200,7 +200,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         >
           <div className="flex items-center gap-2">
             <Sparkles className={`w-3.5 h-3.5 ${geminiConnected ? 'text-emerald-400' : 'text-[#656d76]'}`} />
-            <span className="text-[11px]">{geminiConnected ? 'Gemini 2.5 Active' : 'Gemini: Config'}</span>
+            <span className="text-[11px]">{geminiConnected ? 'No model connected' : 'No model connected'}</span>
           </div>
           <span className={`w-1.5 h-1.5 rounded-full ${geminiConnected ? 'bg-emerald-400' : 'bg-[#656d76]'}`} />
         </button>

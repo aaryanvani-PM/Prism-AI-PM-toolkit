@@ -49,12 +49,12 @@ export const EnterpriseSecurityTab: React.FC<EnterpriseSecurityTabProps> = ({
   };
 
   const handleExportComplianceReport = () => {
-    const report = `# Prism AI Enterprise Security & SOC2 Compliance Audit Report
+    const report = `# Prism AI Governance Scenario Summary (simulated — not a compliance or audit report)
 Generated: ${new Date().toISOString()}
 Role: ${currentRole}
 Autonomous Cap: $${autonomousCapUsd}.00 USD
 
-## 1. Zero-Trust Access Control (RBAC)
+## 1. Illustrative role matrix (simulated, not enforced)
 - Active Role: ${currentRole}
 - Financial Cap (> $100): ${permissions.canApproveFinancialCap ? 'ALLOWED' : 'RESTRICTED'}
 - Customer PII View: ${permissions.canViewUnredactedPii ? 'ALLOWED' : 'RESTRICTED'}
@@ -81,7 +81,7 @@ ${auditLogs.map(l => `[${l.timestamp}] [${l.severity}] [${l.action}] by ${l.acto
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#1f2328]">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-white">Enterprise Security, Governance &amp; RBAC Vault</h2>
+          <h2 className="text-xl font-bold tracking-tight text-white">Governance scenario explorer (simulated — no backend enforcement)</h2>
           <p className="text-xs text-[#8c949f] mt-1">
             Zero-trust credential vaults, real-time prompt PII redaction, deterministic authorization gates, and immutable audit trails.
           </p>
@@ -92,7 +92,7 @@ ${auditLogs.map(l => `[${l.timestamp}] [${l.severity}] [${l.action}] by ${l.acto
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#16181d] hover:bg-[#1f2328] text-xs text-[#e6edf3] border border-[#2d3139] transition self-start md:self-auto"
         >
           <Download className="w-3 h-3 text-[#8c949f]" />
-          <span>Export SOC2 Report</span>
+          <span>Export scenario summary (not a compliance report)</span>
         </button>
       </div>
 
@@ -101,7 +101,7 @@ ${auditLogs.map(l => `[${l.timestamp}] [${l.severity}] [${l.action}] by ${l.acto
         <div className="lg:col-span-5 surface-card rounded-xl p-6 space-y-5">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-semibold text-white">1. Role-Based Access Control (RBAC)</h3>
+              <h3 className="text-sm font-semibold text-white">1. Role matrix scenario (simulated — not enforced)</h3>
               <p className="text-xs text-[#7d8590]">Active role defines authorization gates</p>
             </div>
             <span className="text-xs font-mono text-white">{currentRole}</span>
@@ -154,7 +154,7 @@ ${auditLogs.map(l => `[${l.timestamp}] [${l.severity}] [${l.action}] by ${l.acto
         <div className="lg:col-span-7 surface-card rounded-xl p-6 space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-[#1f2328]">
             <div>
-              <h3 className="text-sm font-semibold text-white">2. Enterprise API Key Vault</h3>
+              <h3 className="text-sm font-semibold text-white">2. Example key inventory (fictional entries — never paste real keys)</h3>
               <p className="text-xs text-[#7d8590]">Hardware enclave encryption (AES-256-GCM)</p>
             </div>
             <span className="text-xs font-mono text-[#34d399]">Enclave Active</span>
@@ -191,7 +191,7 @@ ${auditLogs.map(l => `[${l.timestamp}] [${l.severity}] [${l.action}] by ${l.acto
       <div className="surface-card rounded-xl p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-[#1f2328]">
           <div>
-            <h3 className="text-sm font-semibold text-white">3. Real-Time DLP &amp; PII Prompt Redaction Sandbox</h3>
+            <h3 className="text-sm font-semibold text-white">3. Redaction-pattern sandbox (browser demo only, not a DLP service)</h3>
             <p className="text-xs text-[#7d8590]">Masks customer PII before sending prompts to external model endpoints</p>
           </div>
 

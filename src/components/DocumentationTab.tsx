@@ -65,7 +65,7 @@ export const DocumentationTab: React.FC = () => {
               <span>AI PM Playbooks &amp; System Documentation</span>
             </h2>
             <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#1e2229] text-[#7ee787] border border-[#2d3139]">
-              Enterprise Playbooks
+              Governance playbook notes
             </span>
           </div>
           <p className="text-xs text-[#8c949f] mt-1">
@@ -372,7 +372,7 @@ export const DocumentationTab: React.FC = () => {
                   Production Release Gates &amp; Deterministic Safety
                 </h3>
                 <p className="text-xs text-[#8c949f] leading-relaxed">
-                  How enterprise AI PMs establish irreversible launch criteria, enforce cryptographic policy signing, and guarantee zero PII leakage.
+                  How AI PMs might set launch criteria and think about policy signing and PII leakage. Nothing here guarantees zero leakage.
                 </p>
               </div>
 
@@ -402,11 +402,11 @@ export const DocumentationTab: React.FC = () => {
 
                   <div className="surface-sub rounded-lg p-3.5 border border-[#242830] space-y-1">
                     <div className="font-semibold text-white flex items-center justify-between">
-                      <span>Gate 3: Real-Time DLP PII Redaction</span>
+                      <span>Gate 3: PII redaction check (scenario)</span>
                       <span className="text-[10px] font-mono text-[#a78bfa]">Enforced</span>
                     </div>
                     <p className="text-[#8c949f]">
-                      Credit cards, SSNs, personal emails, and phone numbers must be redacted prior to prompt serialization. Verify this in the Enterprise Security tab before connecting production secrets.
+                      Credit cards, SSNs, personal emails, and phone numbers must be redacted prior to prompt serialization. Try the browser redaction sandbox in the Governance tab. Never paste production secrets into this prototype.
                     </p>
                   </div>
                 </div>

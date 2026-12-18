@@ -34,7 +34,7 @@ This demonstrates a decision process. It does not establish that the example cop
 | Architecture | Five rule-scored patterns and template-based Markdown. | Heuristic recommendations; fit scores are not probabilities and can exceed 100. |
 | Models | Filtering, weighted scores, and Pareto comparisons. | Prices, IDs, latency, quality, and capabilities in [`models.ts`](src/data/models.ts) are hand-built; no live sync. Verify current provider availability and pricing before budgeting. |
 | Evals | Case editing, PASS / FAIL / REVIEW tracking, batch-run UI. | Outcomes, faithfulness/retrieval metrics, and trends use preset rules/sample data. No retrieval or model evaluation executes. |
-| AI PM Copilot | Workspace-based templates and checks for conflicting budget, latency, and quality assumptions. | No LLM generation. The session-key UI and “Gemini Active” indicator do not activate model calls in the current source. |
+| Guided templates (no LLM) | Workspace-based templates and checks for conflicting budget, latency, and quality assumptions. | No LLM generation. The former session-key UI was removed: it never activated model calls, and this prototype accepts no API key. |
 | Agents and security | Policy, escalation, role, DLP, and audit-log scenarios. | No real tools, enforced backend RBAC, DLP service, tamper-proof log, or compliance certification. |
 | State and exports | Browser `localStorage`, Markdown, JSON export, and a decision log. | Data can be changed or cleared; the log is not immutable or shared. |
 
@@ -71,7 +71,7 @@ npm install --legacy-peer-deps --no-save --package-lock=false react-is@19
 npm run dev
 ```
 
-Open `http://localhost:3000`. No `.env` file or API key is needed for implemented workflows. Use sample inputs when exploring the key/security configuration UI.
+Open `http://localhost:3000`. No `.env` file or API key is needed for implemented workflows. Use sample inputs only; never paste real credentials into the governance scenario screens.
 
 ```bash
 npm run lint    # TypeScript check
@@ -90,3 +90,5 @@ TypeScript and the frontend build passed with the install workaround above. Repa
 Next steps are versioned live evaluation results, a real model adapter, and statistical validation against a reference library. Until then, pass rates and projected ROI remain scenario outputs.
 
 Start with [`App.tsx`](src/App.tsx) for architecture rules and batch simulation, [`econEngine.ts`](src/utils/econEngine.ts) and [`statsEngine.ts`](src/utils/statsEngine.ts) for calculations, and [`CopilotTab.tsx`](src/components/CopilotTab.tsx) for templates.
+
+> **Redeploy note (Dec 2026 honesty pass):** live site at prismai.ai.studio is hosted via Google AI Studio. These repo fixes only reach visitors after the owner pulls/syncs this repo in AI Studio and republishes the same URL. Until then the live UI may still show the older enterprise/API-key wording.
