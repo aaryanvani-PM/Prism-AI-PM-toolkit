@@ -709,13 +709,17 @@ ${activeProject.assumptions}`;
         />
 
         {/* Scrollable View Area with Generous Padding */}
-        <main className="flex-1 overflow-y-auto p-8">
+        <main className={`flex-1 overflow-y-auto ${activeTab === 'overview' ? 'p-6' : 'p-8'}`}>
           {activeTab === 'overview' && (
             <LandingOverview
               onEnterStudio={() => setActiveTab('visualization')}
               onStartTour={handleStartTour}
               onNavigateToTab={(tabId) => setActiveTab(tabId)}
               onOpenDocs={() => setActiveTab('docs')}
+              econParams={activeProject.econ}
+              activeModel={activeModel}
+              runHistory={activeProject.evalRunHistory}
+              experiment={activeProject.experiment}
             />
           )}
 
