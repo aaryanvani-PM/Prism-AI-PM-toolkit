@@ -263,6 +263,7 @@ export default function App() {
   const [auditLogs, setAuditLogs] = useState<AuditLogEntry[]>(INITIAL_AUDIT_LOGS);
   const [dlpRules, setDlpRules] = useState<DlpRule[]>(INITIAL_DLP_RULES);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   // Tour State
   const [isTourOpen, setIsTourOpen] = useState(false);
@@ -671,6 +672,8 @@ ${activeProject.assumptions}`;
         onOpenGeminiConfig={() => setIsGeminiModalOpen(true)}
         onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
         onStartTour={handleStartTour}
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
       />
 
       {/* Main Content Area */}
@@ -706,10 +709,11 @@ ${activeProject.assumptions}`;
           globalActiveModel={activeModel.name}
           globalCostPerSuccess={econResults.costPerSuccessfulTask}
           onStartTour={handleStartTour}
+          onOpenSidebar={() => setIsSidebarOpen(true)}
         />
 
         {/* Scrollable View Area with Generous Padding */}
-        <main className={`flex-1 overflow-y-auto ${activeTab === 'overview' ? 'p-6' : 'p-8'}`}>
+        <main className={`flex-1 overflow-y-auto overflow-x-hidden ${activeTab === 'overview' ? 'p-4 sm:p-6' : 'p-4 sm:p-8'}`}>
           {activeTab === 'overview' && (
             <LandingOverview
               onEnterStudio={() => setActiveTab('visualization')}

@@ -1,7 +1,7 @@
 import React from 'react';
 import { ProjectState, UserRole } from '../types';
 import {
-  BarChart2, Calculator, Cpu, BookOpen, ShieldAlert, FileText,
+  BarChart2, X, Calculator, Cpu, BookOpen, ShieldAlert, FileText,
   GitBranch, Bot, Shield, CheckCircle, Plus, Copy, Edit2, Trash2,
   Terminal, Sparkles, FolderKanban, Layers, Play, HelpCircle
 } from 'lucide-react';
@@ -22,6 +22,8 @@ interface SidebarProps {
   onOpenGeminiConfig: () => void;
   onOpenCommandPalette: () => void;
   onStartTour?: () => void;
+  isOpen?: boolean;
+  onClose?: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -39,8 +41,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
   geminiConnected,
   onOpenGeminiConfig,
   onOpenCommandPalette,
-  onStartTour
+  onStartTour,
+  isOpen = false,
+  onClose
 }) => {
+  const navigate = (tab: string) => {
+    onTabChange(tab);
+    onClose?.();
+  };
   const navSections = [
     {
       title: 'OVERVIEW & GUIDES',
@@ -78,12 +86,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
   ];
 
   return (
-    <aside className="w-64 shrink-0 bg-[#0e1013] border-r border-[#1f2328] flex flex-col justify-between h-screen sticky top-0 select-none z-30">
+    <>
+      {/* Mobile backdrop — sidebar is an off-canvas drawer below lg so the
+          showcase gets the full width instead of being squeezed. */}
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/60 lg:hidden"
+          onClick={onClose}
+          aria-hidden="true"
+        />
+      )}
+    <aside
+      className={`fixed inset-y-0 left-0 z-50 w-64 max-w-[85vw] shrink-0 bg-[#0e1013] border-r border-[#1f2328] flex flex-col justify-between h-screen select-none transition-transform duration-200 lg:sticky lg:top-0 lg:z-30 lg:translate-x-0 ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
+    >
       {/* Brand & Project Selector */}
       <div className="p-4 space-y-4">
         {/* Brand Header */}
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => onTabChange('overview')}>
+          <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => navigate('overview')}>
             <div className="w-7 h-7 rounded-lg bg-[#242830] border border-[#363c48] flex items-center justify-center font-semibold text-white text-sm">
               P
             </div>
@@ -93,6 +113,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
           </div>
 
+          <button
+            onClick={onClose}
+            className="p-1.5 rounded-md hover:bg-[#1a1d23] text-[#7d8590] hover:text-white transition cursor-pointer lg:hidden"
+            title="Close navigation"
+            aria-label="Close navigation"
+          >
+            <X className="w-4 h-4" />
+          </button>
           <button
             onClick={onOpenCommandPalette}
             className="p-1.5 rounded-md hover:bg-[#1a1d23] text-[#7d8590] hover:text-white transition cursor-pointer"
@@ -151,7 +179,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 return (
                   <button
                     key={item.id}
-                    onClick={() => onTabChange(item.id)}
+                    onClick={() => navigate(item.id)}
                     className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-left transition cursor-pointer ${
                       isActive
                         ? 'bg-[#1e2229] text-white font-medium shadow-sm'
@@ -206,5 +234,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </button>
       </div>
     </aside>
+    </>
   );
 };

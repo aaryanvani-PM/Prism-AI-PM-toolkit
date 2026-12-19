@@ -200,7 +200,7 @@ export const LandingOverview: React.FC<LandingOverviewProps> = ({
           any click. What/why/how + one primary CTA on the left; live KPIs
           and the eval trend on the right. */}
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_1.15fr] gap-5">
-        <section className="surface-card rounded-2xl p-6 lg:p-7 space-y-4 border border-[#1f2328]">
+        <section className="surface-card rounded-2xl p-5 sm:p-6 lg:p-7 space-y-4 border border-[#1f2328]">
           <div className="flex items-center gap-2 text-[11px] font-mono text-[#7d8590]">
             <span className="w-2 h-2 rounded-full bg-[#34d399] shrink-0" />
             <span>
@@ -243,7 +243,7 @@ export const LandingOverview: React.FC<LandingOverviewProps> = ({
             <button
               onClick={() => setIsStressed(prev => !prev)}
               aria-pressed={isStressed}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-[#0b0c0e] font-semibold text-sm hover:bg-[#f1f2f4] transition shadow-sm cursor-pointer"
+              className="flex w-full sm:w-auto items-center justify-center sm:justify-start gap-2 px-5 py-2.5 rounded-lg bg-white text-[#0b0c0e] font-semibold text-sm hover:bg-[#f1f2f4] transition shadow-sm cursor-pointer"
             >
               <span>
                 {isStressed
@@ -294,10 +294,10 @@ export const LandingOverview: React.FC<LandingOverviewProps> = ({
 
         <div className="space-y-5">
           {/* KPI row — computed from the prefilled example, never empty */}
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
             <div className="surface-card rounded-xl p-4 space-y-1">
               <div className="text-xs text-[#7d8590]">Cost / successful task</div>
-              <div className="text-2xl font-semibold text-white tracking-tight tabular-nums">
+              <div className="text-xl sm:text-2xl font-semibold text-white tracking-tight tabular-nums">
                 ${shown.costPerSuccessfulTask.toFixed(4)}
               </div>
               <div className="text-[11px] text-[#8c949f]">
@@ -306,7 +306,7 @@ export const LandingOverview: React.FC<LandingOverviewProps> = ({
             </div>
             <div className="surface-card rounded-xl p-4 space-y-1">
               <div className="text-xs text-[#7d8590]">Monthly AI OpEx</div>
-              <div className="text-2xl font-semibold text-white tracking-tight tabular-nums">
+              <div className="text-xl sm:text-2xl font-semibold text-white tracking-tight tabular-nums">
                 {fmtUsd(shown.totalMonthlyAiOpEx)}
                 <span className="text-xs text-[#7d8590] font-normal"> /mo</span>
               </div>
@@ -317,7 +317,7 @@ export const LandingOverview: React.FC<LandingOverviewProps> = ({
             </div>
             <div className="surface-card rounded-xl p-4 space-y-1">
               <div className="text-xs text-[#7d8590]">Eval pass rate (latest synthetic run)</div>
-              <div className="text-2xl font-semibold text-white tracking-tight tabular-nums">
+              <div className="text-xl sm:text-2xl font-semibold text-white tracking-tight tabular-nums">
                 {latestRun ? latestRun.passRate.toFixed(1) : '—'}
                 <span className="text-xs text-[#7d8590] font-normal">%</span>
               </div>
@@ -327,7 +327,7 @@ export const LandingOverview: React.FC<LandingOverviewProps> = ({
             </div>
             <div className="surface-card rounded-xl p-4 space-y-1">
               <div className="text-xs text-[#7d8590]">Experiment lift (synthetic observed)</div>
-              <div className="text-2xl font-semibold text-white tracking-tight tabular-nums">
+              <div className="text-xl sm:text-2xl font-semibold text-white tracking-tight tabular-nums">
                 {experimentLiftPp >= 0 ? '+' : ''}{experimentLiftPp.toFixed(1)}
                 <span className="text-xs text-[#7d8590] font-normal"> pp</span>
               </div>
@@ -439,7 +439,7 @@ export const LandingOverview: React.FC<LandingOverviewProps> = ({
                 ['Human touch cost', `$${econParams.humanCost.toFixed(2)} per escalated ticket`]
               ] as Array<[string, string]>).map(([label, value]) => (
                 <tr key={label} className="border-b border-[#1f2328] last:border-0">
-                  <td className="py-2 text-[#7d8590] w-36">{label}</td>
+                  <td className="py-2 pr-2 text-[#7d8590] w-28 sm:w-36">{label}</td>
                   <td className="py-2 text-white">{value}</td>
                 </tr>
               ))}
